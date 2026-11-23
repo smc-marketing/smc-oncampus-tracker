@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMC Online Enrollment Tracker 26-27</title>
+<title>SMC On-Campus Enrollment Tracker Fall 2027</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -18,10 +18,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
 .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #888780; margin-bottom: 0.75rem; }
 .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 2rem; }
 .card { background: #fff; border-radius: 10px; border: 1px solid #D3D1C7; padding: 1.1rem 1.25rem; }
-.ep1 { font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #2a78d6; margin-bottom: 6px; }
-.ep2 { font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #0F6E56; margin-bottom: 6px; }
-.ep3 { font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #4A2D8F; margin-bottom: 6px; }
-.ep5 { font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #854F0B; margin-bottom: 6px; }
+.campus { font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #4A2D8F; margin-bottom: 6px; }
 .mname { font-size: 12px; color: #888780; margin-bottom: 4px; }
 .mval { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
 .delta-pos { font-size: 12px; color: #0F6E56; font-weight: 500; margin-top: 5px; }
@@ -37,7 +34,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; }
 .li { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #5F5E5A; }
 .ld { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
-.ld-dash { width: 14px; height: 0; border-top: 2px dashed; border-radius: 0; }
+.ld-dash { width: 14px; height: 0; border-top: 2px dashed; }
 .chart-wrap { position: relative; width: 100%; height: 260px; }
 .chart-block { margin-bottom: 1.5rem; }
 .chart-block .chart-card { border-radius: 10px 10px 0 0; border-bottom: none; }
@@ -62,11 +59,10 @@ table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #888780; padding: 0.6rem 1rem; border-bottom: 1px solid #D3D1C7; background: #F1EFE8; white-space: nowrap; }
 td { padding: 0.7rem 1rem; border-bottom: 1px solid #F1EFE8; color: #444441; white-space: nowrap; }
 tr.latest td { font-weight: 600; background: #EDE9F6; color: #4A2D8F; }
-tr.total td { font-weight: 600; background: #F1EFE8; }
 .tup { color: #0F6E56; font-weight: 500; } .tflat { color: #888780; } .tneg { color: #A32D2D; font-weight: 500; }
 .good-bar { background: #E1F5EE; border-left: 3px solid #1baf7a; padding: 0.7rem 1rem; font-size: 12px; color: #0F6E56; margin-bottom: 1.25rem; line-height: 1.5; border-radius: 0 6px 6px 0; }
-.info-bar { background: #E6F1FB; border-left: 3px solid #2a78d6; padding: 0.7rem 1rem; font-size: 12px; color: #185FA5; margin-bottom: 1.25rem; line-height: 1.5; border-radius: 0 6px 6px 0; }
 .note-bar { background: #FAEEDA; border-left: 3px solid #eda100; padding: 0.7rem 1rem; font-size: 12px; color: #854F0B; margin-bottom: 1.25rem; line-height: 1.5; border-radius: 0 6px 6px 0; }
+.info-bar { background: #EDE9F6; border-left: 3px solid #4A2D8F; padding: 0.7rem 1rem; font-size: 12px; color: #4A2D8F; margin-bottom: 1.25rem; line-height: 1.5; border-radius: 0 6px 6px 0; }
 footer { text-align: center; font-size: 11px; color: #888780; padding: 2rem 1rem; border-top: 1px solid #D3D1C7; margin-top: 2rem; }
 @media (max-width: 680px) { header { padding: 1rem; } main { padding: 1rem; } .actions-row { grid-template-columns: 1fr; } .action-box, .action-box:not(:last-child) { border-radius: 0; border-right: 1px solid #D3D1C7; } .action-box:last-child { border-radius: 0 0 10px 10px; } }
 </style>
@@ -74,217 +70,207 @@ footer { text-align: center; font-size: 11px; color: #888780; padding: 2rem 1rem
 <body>
 <header>
   <div>
-    <h1>SMC Online Enrollment Tracker</h1>
-    <p>Academic year 26-27 &middot; Domestic applicants &middot; Last updated 11/23/2026</p>
+    <h1>SMC On-Campus Enrollment Tracker</h1>
+    <p>Fall 2027 semester &middot; Fall-over-fall comparison &middot; Last updated 11/23/2026</p>
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;">
-    <span class="badge">EP1 &amp; EP2 closed</span>
-    <span class="badge-amber">EP3 Jan -32.1%</span>
-    <span class="badge-green">Inquiries +15.7%</span>
+    <span class="badge">Fall 2027 active</span>
+    <span class="badge-amber">Deposits -6.9%</span>
+    <span class="badge-green">Started gap -14.3%, best of cycle</span>
   </div>
 </header>
 
 <main>
 
-  <div class="good-bar"><strong>EP3 deposits moved for the first time in five weeks: +4 to 14.</strong> Last year added 1, so the deposit gap narrowed from -13 to -10 (-41.7%). Applications also kept pace: +7 started vs +8 last year and +6 submitted vs +6, narrowing the submitted gap from -44.6% to -41.3%.</div>
+  <div class="good-bar"><strong>Gaps narrowed on starts, accepts and inquiries.</strong> Started apps are at -14.3% (1,833 vs 2,139), the best of the tracked cycle. Accepts narrowed from -11.6% to -8.5% (+47 vs +3 for last year), and inquiries are now up 3.8% (1,853 vs 1,785) after their second-best week (+29 vs +7).</div>
 
-  <div class="note-bar"><strong>Accepts are still the constraint.</strong> +1 this week (17 vs 31 last year). 14 of our 17 accepted EP3 students have now deposited, so the accepted pool is nearly used up; 30 submitted applications are still waiting on acceptance with the January start about six weeks out.</div>
+  <div class="note-bar"><strong>Deposits moved behind last year for the first time this cycle: 54 vs 58 (-6.9%).</strong> We added 5 this week; last year added 10. The lead has narrowed every week since +6 on 10/26. Submitted also slipped from -8.5% to -9.3% (+81 vs +104).</div>
 
-  <div class="info-bar"><strong>Inquiries up 15.1% YTD</strong> (4,288 vs 3,726 last year), still the highest in the four-year window; this week +9 vs +13 for last year. <strong>EP4 March</strong> has 3 current deposits vs 1 last year, and <strong>EP5 May</strong> is ahead on started apps (5 vs 4).</div>
+  <div class="info-bar"><strong>Deposit note:</strong> SMC has no deposit deadline for on-campus enrollment. YTD deposits are an early-cycle indicator only; prior years finished with 402 to 495 current deposits, so 54 is roughly 11–13% of where the year will end and a four-deposit gap is small at this stage.</div>
 
-  <!-- Current snapshot -->
   <p class="section-label">Latest snapshot &mdash; 11/23/2026</p>
   <div class="metrics-grid">
     <div class="card">
-      <div class="ep1">EP1 Aug — closed</div>
-      <div class="mname">Started / submitted</div>
-      <div class="mval">316 / 235</div>
-      <div class="delta-flat">final</div>
-      <div class="pill-amber">-8.7% / -16.1% vs LY</div>
+      <div class="campus">On-Campus</div>
+      <div class="mname">Inquiries</div>
+      <div class="mval">1,853</div>
+      <div class="delta-pos">+29 since 11/16</div>
+      <div class="pill-green">+68 vs last year (+3.8%)</div>
     </div>
     <div class="card">
-      <div class="ep2">EP2 Oct — closed</div>
-      <div class="mname">Started / submitted</div>
-      <div class="mval">129 / 75</div>
-      <div class="delta-flat">final (Slate adjusted)</div>
-      <div class="pill-amber">-4.4% / -18.5% vs LY</div>
-    </div>
-    <div class="card">
-      <div class="ep3">EP3 Jan — active</div>
+      <div class="campus">On-Campus</div>
       <div class="mname">Started apps</div>
-      <div class="mval">72</div>
-      <div class="delta-pos">+7 since 11/16</div>
-      <div class="pill-amber">-34 vs last year (-32.1%)</div>
+      <div class="mval">1,833</div>
+      <div class="delta-pos">+83 since 11/16</div>
+      <div class="pill-amber">-306 vs last year (-14.3%)</div>
     </div>
     <div class="card">
-      <div class="ep3">EP3 Jan — active</div>
+      <div class="campus">On-Campus</div>
       <div class="mname">Submitted apps</div>
-      <div class="mval">47</div>
-      <div class="delta-pos">+6 since 11/16</div>
-      <div class="pill-red">-33 vs last year (-41.3%)</div>
+      <div class="mval">1,721</div>
+      <div class="delta-pos">+81 since 11/16</div>
+      <div class="pill-amber">-176 vs last year (-9.3%)</div>
     </div>
     <div class="card">
-      <div class="ep3">EP3 Jan — active</div>
+      <div class="campus">On-Campus</div>
+      <div class="mname">Accepts</div>
+      <div class="mval">1,303</div>
+      <div class="delta-pos">+47 since 11/16</div>
+      <div class="pill-amber">-121 vs last year (-8.5%)</div>
+    </div>
+    <div class="card">
+      <div class="campus">On-Campus</div>
       <div class="mname">Current deposits</div>
-      <div class="mval">14</div>
-      <div class="delta-pos">+4 since 11/16</div>
-      <div class="pill-red">-10 vs last year (-41.7%)</div>
+      <div class="mval">54</div>
+      <div class="delta-pos">+5 since 11/16</div>
+      <div class="pill-amber">-4 vs last year (-6.9%)</div>
     </div>
     <div class="card">
-      <div class="ep5">EP5 May — early</div>
-      <div class="mname">Started apps</div>
-      <div class="mval">5</div>
+      <div class="campus">On-Campus</div>
+      <div class="mname">Created accounts, no app</div>
+      <div class="mval">22</div>
       <div class="delta-flat">flat since 11/16</div>
-      <div class="pill-green">+1 vs last year (+25%)</div>
+      <div class="pill-green">+13 vs last year (+144%)</div>
     </div>
   </div>
 
-  <!-- EP3 trajectory chart -->
+  <!-- Funnel YOY -->
   <div class="chart-block">
     <div class="chart-card">
       <div class="chart-head">
         <div>
-          <div class="chart-title">EP3 January — this year vs last year's pace</div>
-          <div class="chart-sub">Weekly YTD snapshots, compared with last year's YTD on the same date</div>
+          <div class="chart-title">Fall 2027 vs Fall 2026 &mdash; funnel YTD</div>
+          <div class="chart-sub">Started &rarr; submitted &rarr; accepts as of 11/23</div>
         </div>
         <div class="legend">
-          <div class="li"><span class="ld" style="background:#4A2D8F;"></span>Started '26-27</div>
-          <div class="li"><span class="ld" style="background:#9F7AEA;"></span>Submitted '26-27</div>
-          <div class="li"><span class="ld-dash" style="border-color:#4A2D8F;"></span>Started LY</div>
-          <div class="li"><span class="ld-dash" style="border-color:#9F7AEA;"></span>Submitted LY</div>
+          <div class="li"><span class="ld" style="background:#4A2D8F;"></span>Fall 2027</div>
+          <div class="li"><span class="ld" style="background:#D3D1C7;"></span>Fall 2026</div>
         </div>
       </div>
       <div class="chart-wrap">
-        <canvas id="ep3Chart" role="img" aria-label="EP3 started this year: 27, 36, 44, 46, 51, 58, 65, 72. Last year same dates: 47, 54, 69, 76, 84, 87, 98, 106. EP3 submitted this year: 18, 25, 28, 30, 32, 37, 41, 47. Last year: 34, 39, 49, 56, 63, 67, 74, 80.">EP3 started and submitted rising roughly in step with last year.</canvas>
+        <canvas id="funnelChart" role="img" aria-label="Fall 2027 vs Fall 2026. Started 1833 vs 2139. Submitted 1721 vs 1897. Accepts 1303 vs 1424.">Accepts and submitted within 10% of last year; started apps 14% behind.</canvas>
       </div>
     </div>
     <div class="actions-row">
       <div class="action-box amber">
-        <div class="al">Applications keeping pace</div>
-        <div class="ab">This week: +7 started, +6 submitted. Last year: +8 and +6. The started gap has held between -32% and -34% for three weeks after peaking near -40% in late October. Last year added 72 more EP3 starts after this date.</div>
+        <div class="al">Started apps — the persistent gap</div>
+        <div class="ab">-306 vs last year (-14.3%), the narrowest gap of the tracked cycle. With inquiries up 3.8% and prospects down 16.1%, the shortfall is in new names entering the funnel, not inquiry-to-app conversion.</div>
       </div>
-      <div class="action-box purple">
-        <div class="al">Accepts are the bottleneck</div>
-        <div class="ab">30 of 47 submitted EP3 applications have not been accepted, vs 49 of 80 last year. With 14 of 17 accepted students already deposited, new deposits now depend almost entirely on new accepts. A decision push the week after Thanksgiving is the biggest lever left for January.</div>
+      <div class="action-box green">
+        <div class="al">Conversion through the funnel is strong</div>
+        <div class="ab">93.9% of starts have submitted (1,721 of 1,833) vs 88.7% last year, which is why submitted (-9.3%) trails by far less than starts. 112 people have started but not submitted, the remarketing audience.</div>
       </div>
     </div>
   </div>
 
-  <!-- Full YTD summary -->
+  <!-- Trend chart -->
   <div class="chart-block">
     <div class="chart-card">
       <div class="chart-head">
         <div>
-          <div class="chart-title">All entry points — started apps YTD comparison</div>
-          <div class="chart-sub">Four-year YTD comparison at this point in the cycle (11/23)</div>
+          <div class="chart-title">Started and submitted apps &mdash; weekly YTD vs last year's pace</div>
+          <div class="chart-sub">Each point is the YTD total on that date; dashed lines are last year's YTD on the same date</div>
         </div>
         <div class="legend">
-          <div class="li"><span class="ld" style="background:#888780;"></span>'23-24</div>
-          <div class="li"><span class="ld" style="background:#2a78d6;"></span>'24-25</div>
-          <div class="li"><span class="ld" style="background:#1baf7a;"></span>'25-26</div>
-          <div class="li"><span class="ld" style="background:#4A2D8F;"></span>'26-27</div>
+          <div class="li"><span class="ld" style="background:#4A2D8F;"></span>Started Fall 2027</div>
+          <div class="li"><span class="ld" style="background:#1baf7a;"></span>Submitted Fall 2027</div>
+          <div class="li"><span class="ld-dash" style="border-color:#4A2D8F;"></span>Started LY</div>
+          <div class="li"><span class="ld-dash" style="border-color:#1baf7a;"></span>Submitted LY</div>
         </div>
       </div>
-      <div class="chart-wrap" style="height:220px;">
-        <canvas id="ytdChart" role="img" aria-label="Started apps YTD by entry point across four years. EP1: 188, 301, 346, 316. EP2: 70, 124, 135, 129. EP3: 106, 148, 106, 72. EP4: 11, 22, 17, 7. EP5: 5, 8, 4, 5.">EP3 at 72 is the lowest of the four years at this date.</canvas>
+      <div class="chart-wrap">
+        <canvas id="trendChart" role="img" aria-label="Started this year: 698, 863, 1036, 1432, 1563, 1654, 1750, 1833. Last year: 897, 1083, 1265, 1709, 1865, 1972, 2055, 2139. Submitted this year: 637, 793, 959, 1325, 1453, 1546, 1640, 1721. Last year: 667, 807, 949, 1402, 1559, 1682, 1793, 1897.">Both lines are rising at a similar pace to last year.</canvas>
       </div>
     </div>
     <div class="actions-row">
       <div class="action-box blue">
-        <div class="al">Total YTD -13.0% (529 vs 608 LY)</div>
-        <div class="ab">With EP1 and EP2 closed, the remaining gap is driven by EP3 (-34 started) and EP4 (-10). EP3 at 72 is the lowest of the four years at this date; last year was 106 and two years ago 148.</div>
+        <div class="al">Started gap starting to close</div>
+        <div class="ab">The started-apps gap went from -22.2% on 9/28 to -16.2% by 10/26, held there for three weeks and has narrowed to -14.3% over the last two weeks. Submitted briefly moved ahead on 10/12 (+1.1%) and has since slipped to -9.3%.</div>
       </div>
-      <div class="action-box green">
-        <div class="al">Inquiries +15.1% — volume is not the problem</div>
-        <div class="ab">4,288 inquiries vs 3,726 last year. Inquiry-to-start conversion has fallen from 25.9% two years ago to 12.1% this year, which is the stage Lisa is investigating.</div>
+      <div class="action-box purple">
+        <div class="al">Watch accept-to-deposit yield</div>
+        <div class="ab">Fall 2026 finished with applications up 32% but deposits down 7.5%, because yield from accept to deposit fell from 24% to 16%. Volume is necessary but not sufficient; deposit conversion is the number to manage this spring.</div>
       </div>
     </div>
   </div>
 
-  <!-- All entry points table -->
-  <p class="section-label" style="margin-top:2rem;">All entry points — YTD summary 11/23/2026</p>
+  <!-- Snapshot history -->
+  <p class="section-label" style="margin-top:2rem;">Snapshot history</p>
   <div class="table-card">
     <div class="table-scroll">
     <table>
       <thead>
-        <tr><th>Entry point</th><th>Started YTD</th><th>vs LY</th><th>Submitted YTD</th><th>vs LY</th><th>Current deposits</th><th>vs LY</th></tr>
+        <tr><th>Date</th><th>Started</th><th>vs LY</th><th>Submitted</th><th>vs LY</th><th>Accepts</th><th>vs LY</th><th>Deposits</th><th>vs LY</th></tr>
       </thead>
       <tbody>
-        <tr><td>EP1 Aug — closed</td><td>316</td><td class="tneg">-30 (-8.7%)</td><td>235</td><td class="tneg">-45 (-16.1%)</td><td>71</td><td class="tneg">-16 (-18.4%)</td></tr>
-        <tr><td>EP2 Oct — closed</td><td>129</td><td class="tneg">-6 (-4.4%)</td><td>75</td><td class="tneg">-17 (-18.5%)</td><td>16</td><td class="tneg">-5 (-23.8%)</td></tr>
-        <tr><td>EP3 Jan — active</td><td>72</td><td class="tneg">-34 (-32.1%)</td><td>47</td><td class="tneg">-33 (-41.3%)</td><td>14</td><td class="tneg">-10 (-41.7%)</td></tr>
-        <tr><td>EP4 March — early</td><td>7</td><td class="tneg">-10 (-58.8%)</td><td>5</td><td class="tneg">-8 (-61.5%)</td><td>3</td><td class="tup">+2</td></tr>
-        <tr><td>EP5 May — early</td><td>5</td><td class="tup">+1 (+25%)</td><td>3</td><td class="tup">+1 (+50%)</td><td>0</td><td class="tflat">&mdash;</td></tr>
-        <tr class="total"><td>Total YTD</td><td>529</td><td class="tneg">-79 (-13.0%)</td><td>365</td><td class="tneg">-102 (-21.8%)</td><td>104</td><td class="tneg">-29 (-21.8%)</td></tr>
+        <tr><td>9/28</td><td>698</td><td class="tneg">-22.2%</td><td>637</td><td class="tneg">-4.5%</td><td>318</td><td class="tneg">-10.2%</td><td>15</td><td class="tup">+9</td></tr>
+        <tr><td>10/5</td><td>863</td><td class="tneg">-20.3%</td><td>793</td><td class="tneg">-1.7%</td><td>457</td><td class="tneg">-3.6%</td><td>17</td><td class="tup">+7</td></tr>
+        <tr><td>10/12</td><td>1,036</td><td class="tneg">-18.1%</td><td>959</td><td class="tup">+1.1%</td><td>560</td><td class="tneg">-7.0%</td><td>21</td><td class="tup">+1</td></tr>
+        <tr><td>10/26</td><td>1,432</td><td class="tneg">-16.2%</td><td>1,325</td><td class="tneg">-5.5%</td><td>918</td><td class="tneg">-9.0%</td><td>36</td><td class="tup">+6</td></tr>
+        <tr><td>11/02</td><td>1,563</td><td class="tneg">-16.2%</td><td>1,453</td><td class="tneg">-6.8%</td><td>1,052</td><td class="tneg">-8.0%</td><td>39</td><td class="tup">+3</td></tr>
+        <tr><td>11/09</td><td>1,654</td><td class="tneg">-16.1%</td><td>1,546</td><td class="tneg">-8.1%</td><td>1,160</td><td class="tneg">-12.8%</td><td>46</td><td class="tup">+2</td></tr>
+        <tr><td>11/16</td><td>1,750</td><td class="tneg">-14.8%</td><td>1,640</td><td class="tneg">-8.5%</td><td>1,256</td><td class="tneg">-11.6%</td><td>49</td><td class="tup">+1</td></tr>
+        <tr class="latest"><td>11/23 — latest</td><td>1,833</td><td>-14.3%</td><td>1,721</td><td>-9.3%</td><td>1,303</td><td>-8.5%</td><td>54</td><td>-4</td></tr>
       </tbody>
     </table>
     </div>
+    <div class="table-foot">"vs LY" compares with Fall 2026 YTD on the same date. The 10/19 snapshot is omitted because its full prior-year figures weren't recorded.</div>
   </div>
 
-  <!-- EP3 snapshot history -->
-  <p class="section-label">EP3 January — snapshot history</p>
+  <!-- Fall 2026 final reference -->
+  <p class="section-label">Fall 2026 final &mdash; reference</p>
   <div class="table-card">
     <div class="table-scroll">
     <table>
       <thead>
-        <tr><th>Date</th><th>Started</th><th>LY started</th><th>Gap</th><th>Submitted</th><th>LY submitted</th><th>Deposits</th><th>Change since prior</th></tr>
+        <tr><th>Metric</th><th>Fall 2026 final</th><th>Fall 2025 final</th><th>Change</th></tr>
       </thead>
       <tbody>
-        <tr><td>10/5</td><td>27</td><td>47</td><td class="tneg">-20 (-42.6%)</td><td>18</td><td>34</td><td>&mdash;</td><td class="tflat">baseline</td></tr>
-        <tr><td>10/12</td><td>36</td><td>54</td><td class="tneg">-18 (-33.3%)</td><td>25</td><td>39</td><td>8</td><td class="tup">+9 / +7</td></tr>
-        <tr><td>10/19</td><td>44</td><td>69</td><td class="tneg">-25 (-36.2%)</td><td>28</td><td>49</td><td>8</td><td class="tup">+8 / +3</td></tr>
-        <tr><td>10/26</td><td>46</td><td>76</td><td class="tneg">-30 (-39.5%)</td><td>30</td><td>56</td><td>10</td><td class="tup">+2 / +2</td></tr>
-        <tr><td>11/02</td><td>51</td><td>84</td><td class="tneg">-33 (-39.3%)</td><td>32</td><td>63</td><td>10</td><td class="tup">+5 / +2</td></tr>
-        <tr><td>11/09</td><td>58</td><td>87</td><td class="tneg">-29 (-33.3%)</td><td>37</td><td>67</td><td>10</td><td class="tup">+7 / +5</td></tr>
-        <tr><td>11/16</td><td>65</td><td>98</td><td class="tneg">-33 (-33.7%)</td><td>41</td><td>74</td><td>10</td><td class="tup">+7 / +4</td></tr>
-        <tr class="latest"><td>11/23 — latest</td><td>72</td><td>106</td><td>-34 (-32.1%)</td><td>47</td><td>80</td><td>14</td><td>+7 / +6</td></tr>
+        <tr><td>Inquiries</td><td>2,328</td><td>3,457</td><td class="tneg">-32.7%</td></tr>
+        <tr><td>Started apps</td><td>3,191</td><td>2,420</td><td class="tup">+31.9%</td></tr>
+        <tr><td>Submitted apps</td><td>2,967</td><td>2,238</td><td class="tup">+32.6%</td></tr>
+        <tr><td>Accepts</td><td>2,478</td><td>1,808</td><td class="tup">+37.1%</td></tr>
+        <tr><td>Current deposits</td><td>396</td><td>428</td><td class="tneg">-7.5%</td></tr>
+        <tr><td>Accept-to-deposit yield</td><td>16.0%</td><td>23.7%</td><td class="tneg">-7.7 pts</td></tr>
       </tbody>
     </table>
     </div>
-    <div class="table-foot">"LY" is last year's YTD on the same date, so the gap reflects pace, not last year's final. Last year's EP3 finals: 178 started, 130 submitted, 39 current deposits. Change column is started / submitted.</div>
+    <div class="table-foot">From the Fall 2026 Domestic Status Report Summary run 11/02/2026. Its totals differ slightly from the "Total '26" column in the Fall 2027 report (402 current deposits) because the two reports use different filters.</div>
   </div>
 
 </main>
 
-<footer>SMC Digital Marketing &middot; Domestic Online Enrollment 26-27 &middot; Source: Slate CRM &middot; smc-marketing.github.io/smc-enrollment-tracker</footer>
+<footer>SMC Digital Marketing &middot; On-Campus Enrollment Fall 2027 &middot; Source: Slate CRM &middot; smc-marketing.github.io/smc-oncampus-tracker</footer>
 
 <script>
 const tick = { color: '#888780', font: { size: 11 } };
-new Chart(document.getElementById('ep3Chart'), {
-  type: 'line',
-  data: {
-    labels: ['10/5', '10/12', '10/19', '10/26', '11/02', '11/09', '11/16', '11/23'],
-    datasets: [
-      { label: 'Started 26-27', data: [27, 36, 44, 46, 51, 58, 65, 72], borderColor: '#4A2D8F', backgroundColor: 'rgba(74,45,143,0.08)', pointRadius: 5, tension: 0.3, borderWidth: 2, fill: true },
-      { label: 'Submitted 26-27', data: [18, 25, 28, 30, 32, 37, 41, 47], borderColor: '#9F7AEA', backgroundColor: 'rgba(159,122,234,0.08)', pointRadius: 5, tension: 0.3, borderWidth: 2, fill: true },
-      { label: 'Started LY', data: [47, 54, 69, 76, 84, 87, 98, 106], borderColor: '#4A2D8F', pointRadius: 3, tension: 0.3, borderDash: [5,4], borderWidth: 1.5 },
-      { label: 'Submitted LY', data: [34, 39, 49, 56, 63, 67, 74, 80], borderColor: '#9F7AEA', pointRadius: 3, tension: 0.3, borderDash: [5,4], borderWidth: 1.5 }
-    ]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    interaction: { mode: 'index', intersect: false },
-    plugins: { legend: { display: false } },
-    scales: { y: { min: 0, max: 120, ticks: tick, grid: { color: 'rgba(136,135,128,0.15)' } }, x: { ticks: tick, grid: { display: false } } }
-  }
-});
-
-new Chart(document.getElementById('ytdChart'), {
+const grid = { color: 'rgba(136,135,128,0.15)' };
+new Chart(document.getElementById('funnelChart'), {
   type: 'bar',
   data: {
-    labels: ['EP1 Aug', 'EP2 Oct', 'EP3 Jan', 'EP4 March', 'EP5 May'],
+    labels: ['Started apps', 'Submitted apps', 'Accepts'],
     datasets: [
-      { label: "'23-24", data: [188, 70, 106, 11, 5], backgroundColor: '#888780', borderRadius: 3 },
-      { label: "'24-25", data: [301, 124, 148, 22, 8], backgroundColor: '#2a78d6', borderRadius: 3 },
-      { label: "'25-26", data: [346, 135, 106, 17, 4], backgroundColor: '#1baf7a', borderRadius: 3 },
-      { label: "'26-27", data: [316, 129, 72, 7, 5], backgroundColor: '#4A2D8F', borderRadius: 3 }
+      { label: 'Fall 2027', data: [1833, 1721, 1303], backgroundColor: '#4A2D8F', borderRadius: 4 },
+      { label: 'Fall 2026', data: [2139, 1897, 1424], backgroundColor: '#D3D1C7', borderRadius: 4 }
     ]
   },
-  options: {
-    responsive: true, maintainAspectRatio: false,
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+    scales: { y: { min: 0, max: 2200, ticks: tick, grid }, x: { ticks: tick, grid: { display: false } } } }
+});
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: ['9/28', '10/5', '10/12', '10/26', '11/02', '11/09', '11/16', '11/23'],
+    datasets: [
+      { label: 'Started Fall 2027', data: [698, 863, 1036, 1432, 1563, 1654, 1750, 1833], borderColor: '#4A2D8F', pointRadius: 5, tension: 0.3, borderWidth: 2 },
+      { label: 'Submitted Fall 2027', data: [637, 793, 959, 1325, 1453, 1546, 1640, 1721], borderColor: '#1baf7a', pointRadius: 5, tension: 0.3, borderWidth: 2 },
+      { label: 'Started LY', data: [897, 1083, 1265, 1709, 1865, 1972, 2055, 2139], borderColor: '#4A2D8F', pointRadius: 3, tension: 0.3, borderDash: [5,4], borderWidth: 1.5 },
+      { label: 'Submitted LY', data: [667, 807, 949, 1402, 1559, 1682, 1793, 1897], borderColor: '#1baf7a', pointRadius: 3, tension: 0.3, borderDash: [5,4], borderWidth: 1.5 }
+    ]
+  },
+  options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
     plugins: { legend: { display: false } },
-    scales: { y: { min: 0, max: 400, ticks: tick, grid: { color: 'rgba(136,135,128,0.15)' } }, x: { ticks: tick, grid: { display: false } } }
-  }
+    scales: { y: { min: 0, max: 2200, ticks: tick, grid }, x: { ticks: tick, grid: { display: false } } } }
 });
 </script>
 </body>
